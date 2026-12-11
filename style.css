@@ -31,6 +31,7 @@ body {
 }
 
 
+
 /* ==================================================
    03. HEADER & NAVIGATION
    ================================================== */
@@ -43,26 +44,54 @@ header {
     padding: 25px 8%;
     background-color: #101512;
     border-bottom: 1px solid #1aff75;
+    position: relative;
+    z-index: 1000;
 }
 
 /* KARITHINO brand name */
 header h2 {
     color: #1aff75;
     letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Navigation container */
+#main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
 }
 
 /* Navigation links */
-nav a {
+#main-nav a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
+    margin: 0;
     transition: 0.3s;
 }
 
 /* Navigation hover effect */
-nav a:hover {
+#main-nav a:hover {
     color: #1aff75;
 }
+
+/* Hamburger menu button */
+#menu-toggle {
+    display: none;
+    background: transparent;
+    color: #1aff75;
+    border: 1px solid #1aff75;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Theme button */
+#theme-toggle {
+    cursor: pointer;
+}
+
 
 
 /* ==================================================
