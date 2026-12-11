@@ -562,53 +562,73 @@ body.light-mode #form-status {
 }
 
 
+
 /* ==================================================
    19. RESPONSIVE DESIGN - MOBILE DEVICES
    ================================================== */
 
 @media (max-width: 768px) {
 
-    /* Display projects in one column */
-    .projects-container {
-        grid-template-columns: 1fr;
-    }
-
-    /* Display achievements in one column */
-    .achievement-container {
-        grid-template-columns: 1fr;
-    }
-
-    /* Display skills in one column */
+    .projects-container,
+    .achievement-container,
     .skills-container {
         grid-template-columns: 1fr;
     }
 
-    /* Adjust header layout for mobile */
+    /* Mobile header */
     header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        position: relative;
+    }
+
+    /* Hamburger button */
+    #menu-toggle {
+        display: block;
+        background: transparent;
+        color: #1aff75;
+        border: 1px solid #1aff75;
+        border-radius: 5px;
+        padding: 6px 12px;
+        font-size: 25px;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    /* Mobile dropdown menu */
+    #main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #101512;
         flex-direction: column;
-        gap: 15px;
-        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 0;
+        z-index: 1000;
     }
 
-    /* Arrange navigation links */
-    nav {
+    /* Show menu when active */
+    #main-nav.active {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
     }
 
-    /* Remove desktop navigation spacing */
-    nav a {
-        margin-left: 0;
+    #main-nav a {
+        margin: 0;
     }
 
-    /* Reduce section spacing */
+    #theme-toggle {
+        margin: 0;
+    }
+
     section {
         padding: 60px 7%;
     }
 
-    /* Reduce home heading sizes */
     #home h1 {
         font-size: 32px;
     }
@@ -617,32 +637,8 @@ body.light-mode #form-status {
         font-size: 19px;
     }
 
-    /* Adjust section heading sizes */
     section h2 {
         font-size: 25px;
-    }
-
-    /* Display hamburger menu button */
-    #menu-toggle {
-        display: block;
-    }
-
-    /* Position header for mobile navigation */
-    header {
-        position: relative;
-    }
-
-    /* Hide mobile navigation by default */
-    #main-nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        text-align: center;
-    }
-
-    /* Show navigation when menu is active */
-    #main-nav.active {
-        display: flex;
     }
 }
 
