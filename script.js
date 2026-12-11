@@ -111,6 +111,7 @@ themeButton.addEventListener("click", function () {
 });
 
 
+
 // ==================================================
 // 3. MOBILE NAVIGATION MENU
 // ==================================================
@@ -119,49 +120,47 @@ themeButton.addEventListener("click", function () {
 const menuButton = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 
+// Check that both elements exist
+if (menuButton && mainNav) {
 
-// Open or close the navigation menu when clicked
-menuButton.addEventListener("click", function () {
+    // Open or close the navigation menu when clicked
+    menuButton.addEventListener("click", function () {
 
-    // Toggle the active class to show or hide the menu
-    mainNav.classList.toggle("active");
+        // Toggle the active class
+        mainNav.classList.toggle("active");
 
-    // Check whether the menu is open
-    const isOpen = mainNav.classList.contains("active");
+        // Check whether the menu is open
+        const isOpen = mainNav.classList.contains("active");
 
-    // Change button icon depending on menu state
-    menuButton.textContent = isOpen ? "✕" : "☰";
-
-    // Update accessibility information
-    menuButton.setAttribute("aria-expanded", isOpen);
-
-    // Update the button's accessible label
-    menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-});
-
-
-// Close the mobile menu after clicking a navigation link
-mainNav.querySelectorAll("a").forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        // Remove active class to close the menu
-        mainNav.classList.remove("active");
-
-        // Reset menu button icon
-        menuButton.textContent = "☰";
+        // Change button icon
+        menuButton.textContent = isOpen ? "✕" : "☰";
 
         // Update accessibility information
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
+        menuButton.setAttribute("aria-expanded", isOpen);
+
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+
+    // Close menu after clicking a navigation link
+    mainNav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            mainNav.classList.remove("active");
+
+            menuButton.textContent = "☰";
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation menu");
+
+        });
 
     });
 
-});
+}
+
 
 
 // ==================================================
